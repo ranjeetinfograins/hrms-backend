@@ -18,6 +18,7 @@ import messengerRoutes from "./modules/messenger/messenger.routes.js";
 import callsRoutes from "./modules/messenger/calls.routes.js";
 import holidayRoutes from "./modules/holiday/holiday.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
+import voiceRoutes from "./modules/voice/voice.routes.js";
 import { notifyUpcomingSprintDeadlines } from "./controllers/notification.controller.js";
 import { cleanupExpiredGroupSummaries } from "./modules/messenger/group-summary.controller.js";
 import { setupSocketServer } from "./socket.js";
@@ -179,6 +180,7 @@ app.use("/api/messenger", messengerRoutes);
 app.use("/api/calls", callsRoutes);
 app.use("/api/holidays", holidayRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/voice", voiceRoutes);
 
 // Global Express error handler so unhandled route errors return clean JSON and log details
 app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {

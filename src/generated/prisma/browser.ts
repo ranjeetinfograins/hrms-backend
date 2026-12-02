@@ -162,3 +162,18 @@ export type CompanyHoliday = Prisma.CompanyHolidayModel
  * 
  */
 export type GroupDailySummary = Prisma.GroupDailySummaryModel
+/**
+ * Model VoiceCategory
+ * 
+ */
+export type VoiceCategory = Prisma.VoiceCategoryModel
+/**
+ * Model VoiceSubmission
+ * 
+ */
+export type VoiceSubmission = Prisma.VoiceSubmissionModel
+/**
+ * Model VoiceMessage
+ * 
+ */
+export type VoiceMessage = Prisma.VoiceMessageModel

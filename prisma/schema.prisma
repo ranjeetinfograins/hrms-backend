@@ -146,6 +146,7 @@ model Department {
   status      Boolean   @default(true)
 
   employeeProfiles EmployeeProfile[]
+  voiceSubmissions VoiceSubmission[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -197,6 +198,9 @@ model User {
   notifications           Notification[]
   createdHolidays         CompanyHoliday[]          @relation("HolidayCreator")
   groupDailySummaries     GroupDailySummary[]
+  voiceSubmissions        VoiceSubmission[]         @relation("VoiceSubmitter")
+  assignedVoiceCases      VoiceSubmission[]         @relation("VoiceAssignee")
+  voiceMessages           VoiceMessage[]            @relation("VoiceMessageSender")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -681,5 +685,95 @@ model GroupDailySummary {
   @@unique([conversationId, userId, date])
   @@index([conversationId, date])
   @@index([createdAt])
+}
+
+enum VoiceSubmissionType {
+  FEEDBACK
+  SUGGESTION
+  COMPLAINT
+  GRIEVANCE
+  APPRECIATION
+}
+
+enum VoiceSubmissionStatus {
+  NEW
+  UNDER_REVIEW
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+enum VoicePriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model VoiceCategory {
+  id             Int               @id @default(autoincrement())
+  name           String            @unique @db.VarChar(100)
+  description    String?           @db.VarChar(255)
+  isConfidential Boolean           @default(false)
+  isActive       Boolean           @default(true)
+  submissions    VoiceSubmission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VoiceSubmission {
+  id               Int                   @id @default(autoincrement())
+  referenceId      String                @unique @db.VarChar(40)
+  employeeId       Int
+  categoryId       Int
+  departmentId     Int?
+  type             VoiceSubmissionType   @default(FEEDBACK)
+  subject          String                @db.VarChar(200)
+  description      String                @db.Text
+  isAnonymous      Boolean               @default(false)
+  isConfidential   Boolean               @default(false)
+  status           VoiceSubmissionStatus @default(NEW)
+  priority         VoicePriority         @default(MEDIUM)
+  assignedToId     Int?
+  actionTaken         String?               @db.Text
+  resolutionReason    String?               @db.Text
+  resolvedAt          DateTime?
+  deletedByEmployeeAt DateTime?
+  deletedByAssigneeAt DateTime?
+  deletedByAdminAt    DateTime?
+
+  employee   User           @relation("VoiceSubmitter", fields: [employeeId], references: [id], onDelete: Cascade)
+  assignedTo User?          @relation("VoiceAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  category   VoiceCategory  @relation(fields: [categoryId], references: [id])
+  department Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  messages   VoiceMessage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([employeeId])
+  @@index([assignedToId])
+  @@index([categoryId])
+  @@index([departmentId])
+  @@index([status])
+  @@index([priority])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model VoiceMessage {
+  id           Int      @id @default(autoincrement())
+  submissionId Int
+  senderId     Int
+  message      String   @db.Text
+  isInternal   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  submission VoiceSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  sender     User            @relation("VoiceMessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@index([senderId])
 }
 

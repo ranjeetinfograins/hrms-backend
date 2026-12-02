@@ -148,6 +148,108 @@ export const createDirectConversation = async (req: Request, res: Response): Pro
   }
 };
 
+export const getOrCreateSelfNotesConversation = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const token = req.headers.authorization?.replace("Bearer ", "");
+    if (!token) {
+      res.status(401).json({ message: "Authentication required" });
+      return;
+    }
+
+    const { userId } = verifyToken(token);
+
+    // Strictly private self-chat: only this single userId is a participant
+    const existing = await prisma.conversation.findFirst({
+      where: {
+        type: "DIRECT",
+        name: "My Notes",
+        createdById: userId,
+        participants: {
+          some: { userId },
+          every: { userId },
+        },
+      },
+      include: {
+        participants: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                role: { select: { name: true } },
+                designation: { select: { name: true } },
+              },
+            },
+          },
+        },
+        messages: {
+          take: 1,
+          orderBy: { createdAt: "desc" },
+          include: {
+            sender: { select: { id: true, name: true } },
+          },
+        },
+      },
+    });
+
+    if (existing) {
+      res.json({
+        conversation: {
+          ...existing,
+          lastMessage: existing.messages[0] || null,
+          unreadCount: 0,
+        },
+      });
+      return;
+    }
+
+    const created = await prisma.conversation.create({
+      data: {
+        type: "DIRECT",
+        name: "My Notes",
+        createdById: userId,
+        participants: {
+          create: [{ userId, role: "ADMIN" }],
+        },
+      },
+      include: {
+        participants: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                role: { select: { name: true } },
+                designation: { select: { name: true } },
+              },
+            },
+          },
+        },
+        messages: {
+          take: 1,
+          orderBy: { createdAt: "desc" },
+          include: {
+            sender: { select: { id: true, name: true } },
+          },
+        },
+      },
+    });
+
+    res.status(201).json({
+      conversation: {
+        ...created,
+        lastMessage: null,
+        unreadCount: 0,
+      },
+    });
+  } catch (error) {
+    console.error("Self notes conversation error:", error);
+    res.status(500).json({ message: "Failed to load My Notes" });
+  }
+};
+
 export const createGroupConversation = async (req: Request, res: Response): Promise<void> => {
   try {
     const token = req.headers.authorization?.replace("Bearer ", "");
@@ -996,6 +1098,17 @@ export const deleteConversation = async (req: Request, res: Response): Promise<v
     const isSuperAdmin = currentUser?.role?.name?.toUpperCase().includes("ADMIN");
     const isCreator = Number(conversation.createdById) === Number(userId);
     const isParticipant = conversation.participants.some((p) => Number(p.userId) === Number(userId));
+
+    // Protect private My Notes self-chat container from deletion (individual notes can still be deleted)
+    if (
+      conversation.type === "DIRECT" &&
+      conversation.name === "My Notes" &&
+      conversation.participants.length === 1 &&
+      Number(conversation.participants[0]?.userId) === Number(userId)
+    ) {
+      res.status(400).json({ message: "My Notes cannot be deleted. You can delete individual notes inside it." });
+      return;
+    }
 
     // Group deletion security: Only the group creator (or Super Admin) can delete a group channel
     if (conversation.type === "GROUP") {

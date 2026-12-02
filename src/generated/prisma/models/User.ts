@@ -299,6 +299,9 @@ export type UserWhereInput = {
   notifications?: Prisma.NotificationListRelationFilter
   createdHolidays?: Prisma.CompanyHolidayListRelationFilter
   groupDailySummaries?: Prisma.GroupDailySummaryListRelationFilter
+  voiceSubmissions?: Prisma.VoiceSubmissionListRelationFilter
+  assignedVoiceCases?: Prisma.VoiceSubmissionListRelationFilter
+  voiceMessages?: Prisma.VoiceMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -340,6 +343,9 @@ export type UserOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   createdHolidays?: Prisma.CompanyHolidayOrderByRelationAggregateInput
   groupDailySummaries?: Prisma.GroupDailySummaryOrderByRelationAggregateInput
+  voiceSubmissions?: Prisma.VoiceSubmissionOrderByRelationAggregateInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionOrderByRelationAggregateInput
+  voiceMessages?: Prisma.VoiceMessageOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -385,6 +391,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.NotificationListRelationFilter
   createdHolidays?: Prisma.CompanyHolidayListRelationFilter
   groupDailySummaries?: Prisma.GroupDailySummaryListRelationFilter
+  voiceSubmissions?: Prisma.VoiceSubmissionListRelationFilter
+  assignedVoiceCases?: Prisma.VoiceSubmissionListRelationFilter
+  voiceMessages?: Prisma.VoiceMessageListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -459,6 +468,9 @@ export type UserCreateInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -498,6 +510,9 @@ export type UserUncheckedCreateInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserUpdateInput = {
@@ -536,6 +551,9 @@ export type UserUpdateInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -575,6 +593,9 @@ export type UserUncheckedUpdateInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1152,6 +1173,50 @@ export type UserUpdateOneRequiredWithoutGroupDailySummariesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupDailySummariesInput, Prisma.UserUpdateWithoutGroupDailySummariesInput>, Prisma.UserUncheckedUpdateWithoutGroupDailySummariesInput>
 }
 
+export type UserCreateNestedOneWithoutVoiceSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedCreateWithoutVoiceSubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoiceSubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssignedVoiceCasesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedCreateWithoutAssignedVoiceCasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedVoiceCasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVoiceSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedCreateWithoutVoiceSubmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoiceSubmissionsInput
+  upsert?: Prisma.UserUpsertWithoutVoiceSubmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVoiceSubmissionsInput, Prisma.UserUpdateWithoutVoiceSubmissionsInput>, Prisma.UserUncheckedUpdateWithoutVoiceSubmissionsInput>
+}
+
+export type UserUpdateOneWithoutAssignedVoiceCasesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedCreateWithoutAssignedVoiceCasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedVoiceCasesInput
+  upsert?: Prisma.UserUpsertWithoutAssignedVoiceCasesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedVoiceCasesInput, Prisma.UserUpdateWithoutAssignedVoiceCasesInput>, Prisma.UserUncheckedUpdateWithoutAssignedVoiceCasesInput>
+}
+
+export type UserCreateNestedOneWithoutVoiceMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoiceMessagesInput, Prisma.UserUncheckedCreateWithoutVoiceMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoiceMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVoiceMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoiceMessagesInput, Prisma.UserUncheckedCreateWithoutVoiceMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoiceMessagesInput
+  upsert?: Prisma.UserUpsertWithoutVoiceMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVoiceMessagesInput, Prisma.UserUpdateWithoutVoiceMessagesInput>, Prisma.UserUncheckedUpdateWithoutVoiceMessagesInput>
+}
+
 export type UserCreateWithoutRoleInput = {
   name: string
   email: string
@@ -1187,6 +1252,9 @@ export type UserCreateWithoutRoleInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -1225,6 +1293,9 @@ export type UserUncheckedCreateWithoutRoleInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -1305,6 +1376,9 @@ export type UserCreateWithoutDesignationInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutDesignationInput = {
@@ -1343,6 +1417,9 @@ export type UserUncheckedCreateWithoutDesignationInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutDesignationInput = {
@@ -1406,6 +1483,9 @@ export type UserCreateWithoutEmployeeProfileInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeProfileInput = {
@@ -1444,6 +1524,9 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeProfileInput = {
@@ -1497,6 +1580,9 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
@@ -1535,6 +1621,9 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAttendancesInput = {
@@ -1572,6 +1661,9 @@ export type UserCreateWithoutAttendancesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAttendancesInput = {
@@ -1610,6 +1702,9 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAttendancesInput = {
@@ -1663,6 +1758,9 @@ export type UserUpdateWithoutAttendancesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendancesInput = {
@@ -1701,6 +1799,9 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeaveBalancesInput = {
@@ -1738,6 +1839,9 @@ export type UserCreateWithoutLeaveBalancesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeaveBalancesInput = {
@@ -1776,6 +1880,9 @@ export type UserUncheckedCreateWithoutLeaveBalancesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeaveBalancesInput = {
@@ -1829,6 +1936,9 @@ export type UserUpdateWithoutLeaveBalancesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveBalancesInput = {
@@ -1867,6 +1977,9 @@ export type UserUncheckedUpdateWithoutLeaveBalancesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutRequestedLeavesInput = {
@@ -1904,6 +2017,9 @@ export type UserCreateWithoutRequestedLeavesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutRequestedLeavesInput = {
@@ -1942,6 +2058,9 @@ export type UserUncheckedCreateWithoutRequestedLeavesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutRequestedLeavesInput = {
@@ -1984,6 +2103,9 @@ export type UserCreateWithoutApprovedLeavesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutApprovedLeavesInput = {
@@ -2022,6 +2144,9 @@ export type UserUncheckedCreateWithoutApprovedLeavesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutApprovedLeavesInput = {
@@ -2075,6 +2200,9 @@ export type UserUpdateWithoutRequestedLeavesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedLeavesInput = {
@@ -2113,6 +2241,9 @@ export type UserUncheckedUpdateWithoutRequestedLeavesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutApprovedLeavesInput = {
@@ -2161,6 +2292,9 @@ export type UserUpdateWithoutApprovedLeavesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedLeavesInput = {
@@ -2199,6 +2333,9 @@ export type UserUncheckedUpdateWithoutApprovedLeavesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutOrganizedMeetingsInput = {
@@ -2236,6 +2373,9 @@ export type UserCreateWithoutOrganizedMeetingsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutOrganizedMeetingsInput = {
@@ -2274,6 +2414,9 @@ export type UserUncheckedCreateWithoutOrganizedMeetingsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutOrganizedMeetingsInput = {
@@ -2327,6 +2470,9 @@ export type UserUpdateWithoutOrganizedMeetingsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizedMeetingsInput = {
@@ -2365,6 +2511,9 @@ export type UserUncheckedUpdateWithoutOrganizedMeetingsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutMeetingParticipantsInput = {
@@ -2402,6 +2551,9 @@ export type UserCreateWithoutMeetingParticipantsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutMeetingParticipantsInput = {
@@ -2440,6 +2592,9 @@ export type UserUncheckedCreateWithoutMeetingParticipantsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutMeetingParticipantsInput = {
@@ -2493,6 +2648,9 @@ export type UserUpdateWithoutMeetingParticipantsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMeetingParticipantsInput = {
@@ -2531,6 +2689,9 @@ export type UserUncheckedUpdateWithoutMeetingParticipantsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCreatedProjectsInput = {
@@ -2568,6 +2729,9 @@ export type UserCreateWithoutCreatedProjectsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProjectsInput = {
@@ -2606,6 +2770,9 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProjectsInput = {
@@ -2659,6 +2826,9 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
@@ -2697,6 +2867,9 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutProjectMembersInput = {
@@ -2734,6 +2907,9 @@ export type UserCreateWithoutProjectMembersInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembersInput = {
@@ -2772,6 +2948,9 @@ export type UserUncheckedCreateWithoutProjectMembersInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembersInput = {
@@ -2825,6 +3004,9 @@ export type UserUpdateWithoutProjectMembersInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembersInput = {
@@ -2863,6 +3045,9 @@ export type UserUncheckedUpdateWithoutProjectMembersInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCreatedSprintsInput = {
@@ -2900,6 +3085,9 @@ export type UserCreateWithoutCreatedSprintsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCreatedSprintsInput = {
@@ -2938,6 +3126,9 @@ export type UserUncheckedCreateWithoutCreatedSprintsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCreatedSprintsInput = {
@@ -2991,6 +3182,9 @@ export type UserUpdateWithoutCreatedSprintsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedSprintsInput = {
@@ -3029,6 +3223,9 @@ export type UserUncheckedUpdateWithoutCreatedSprintsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAssignedWorkItemsInput = {
@@ -3066,6 +3263,9 @@ export type UserCreateWithoutAssignedWorkItemsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAssignedWorkItemsInput = {
@@ -3104,6 +3304,9 @@ export type UserUncheckedCreateWithoutAssignedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAssignedWorkItemsInput = {
@@ -3146,6 +3349,9 @@ export type UserCreateWithoutReportedWorkItemsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutReportedWorkItemsInput = {
@@ -3184,6 +3390,9 @@ export type UserUncheckedCreateWithoutReportedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutReportedWorkItemsInput = {
@@ -3226,6 +3435,9 @@ export type UserCreateWithoutCreatedWorkItemsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCreatedWorkItemsInput = {
@@ -3264,6 +3476,9 @@ export type UserUncheckedCreateWithoutCreatedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCreatedWorkItemsInput = {
@@ -3317,6 +3532,9 @@ export type UserUpdateWithoutAssignedWorkItemsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedWorkItemsInput = {
@@ -3355,6 +3573,9 @@ export type UserUncheckedUpdateWithoutAssignedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutReportedWorkItemsInput = {
@@ -3403,6 +3624,9 @@ export type UserUpdateWithoutReportedWorkItemsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportedWorkItemsInput = {
@@ -3441,6 +3665,9 @@ export type UserUncheckedUpdateWithoutReportedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutCreatedWorkItemsInput = {
@@ -3489,6 +3716,9 @@ export type UserUpdateWithoutCreatedWorkItemsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedWorkItemsInput = {
@@ -3527,6 +3757,9 @@ export type UserUncheckedUpdateWithoutCreatedWorkItemsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAssignedWorkItemLinksInput = {
@@ -3564,6 +3797,9 @@ export type UserCreateWithoutAssignedWorkItemLinksInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAssignedWorkItemLinksInput = {
@@ -3602,6 +3838,9 @@ export type UserUncheckedCreateWithoutAssignedWorkItemLinksInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAssignedWorkItemLinksInput = {
@@ -3655,6 +3894,9 @@ export type UserUpdateWithoutAssignedWorkItemLinksInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedWorkItemLinksInput = {
@@ -3693,6 +3935,9 @@ export type UserUncheckedUpdateWithoutAssignedWorkItemLinksInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutWorkItemActivitiesInput = {
@@ -3730,6 +3975,9 @@ export type UserCreateWithoutWorkItemActivitiesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutWorkItemActivitiesInput = {
@@ -3768,6 +4016,9 @@ export type UserUncheckedCreateWithoutWorkItemActivitiesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutWorkItemActivitiesInput = {
@@ -3821,6 +4072,9 @@ export type UserUpdateWithoutWorkItemActivitiesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkItemActivitiesInput = {
@@ -3859,6 +4113,9 @@ export type UserUncheckedUpdateWithoutWorkItemActivitiesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -3896,6 +4153,9 @@ export type UserCreateWithoutCommentsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -3934,6 +4194,9 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -3976,6 +4239,9 @@ export type UserCreateWithoutDeletedCommentsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutDeletedCommentsInput = {
@@ -4014,6 +4280,9 @@ export type UserUncheckedCreateWithoutDeletedCommentsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutDeletedCommentsInput = {
@@ -4067,6 +4336,9 @@ export type UserUpdateWithoutCommentsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -4105,6 +4377,9 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutDeletedCommentsInput = {
@@ -4153,6 +4428,9 @@ export type UserUpdateWithoutDeletedCommentsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeletedCommentsInput = {
@@ -4191,6 +4469,9 @@ export type UserUncheckedUpdateWithoutDeletedCommentsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCreatedConversationsInput = {
@@ -4228,6 +4509,9 @@ export type UserCreateWithoutCreatedConversationsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCreatedConversationsInput = {
@@ -4266,6 +4550,9 @@ export type UserUncheckedCreateWithoutCreatedConversationsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCreatedConversationsInput = {
@@ -4319,6 +4606,9 @@ export type UserUpdateWithoutCreatedConversationsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedConversationsInput = {
@@ -4357,6 +4647,9 @@ export type UserUncheckedUpdateWithoutCreatedConversationsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutConversationMembershipsInput = {
@@ -4394,6 +4687,9 @@ export type UserCreateWithoutConversationMembershipsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutConversationMembershipsInput = {
@@ -4432,6 +4728,9 @@ export type UserUncheckedCreateWithoutConversationMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutConversationMembershipsInput = {
@@ -4485,6 +4784,9 @@ export type UserUpdateWithoutConversationMembershipsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationMembershipsInput = {
@@ -4523,6 +4825,9 @@ export type UserUncheckedUpdateWithoutConversationMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutSentMessagesInput = {
@@ -4560,6 +4865,9 @@ export type UserCreateWithoutSentMessagesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutSentMessagesInput = {
@@ -4598,6 +4906,9 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutSentMessagesInput = {
@@ -4651,6 +4962,9 @@ export type UserUpdateWithoutSentMessagesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentMessagesInput = {
@@ -4689,6 +5003,9 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutHostedCallsInput = {
@@ -4726,6 +5043,9 @@ export type UserCreateWithoutHostedCallsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutHostedCallsInput = {
@@ -4764,6 +5084,9 @@ export type UserUncheckedCreateWithoutHostedCallsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutHostedCallsInput = {
@@ -4817,6 +5140,9 @@ export type UserUpdateWithoutHostedCallsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHostedCallsInput = {
@@ -4855,6 +5181,9 @@ export type UserUncheckedUpdateWithoutHostedCallsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCallParticipantsInput = {
@@ -4892,6 +5221,9 @@ export type UserCreateWithoutCallParticipantsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCallParticipantsInput = {
@@ -4930,6 +5262,9 @@ export type UserUncheckedCreateWithoutCallParticipantsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCallParticipantsInput = {
@@ -4983,6 +5318,9 @@ export type UserUpdateWithoutCallParticipantsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallParticipantsInput = {
@@ -5021,6 +5359,9 @@ export type UserUncheckedUpdateWithoutCallParticipantsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -5058,6 +5399,9 @@ export type UserCreateWithoutNotificationsInput = {
   callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -5096,6 +5440,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -5149,6 +5496,9 @@ export type UserUpdateWithoutNotificationsInput = {
   callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -5187,6 +5537,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCreatedHolidaysInput = {
@@ -5224,6 +5577,9 @@ export type UserCreateWithoutCreatedHolidaysInput = {
   callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCreatedHolidaysInput = {
@@ -5262,6 +5618,9 @@ export type UserUncheckedCreateWithoutCreatedHolidaysInput = {
   callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCreatedHolidaysInput = {
@@ -5315,6 +5674,9 @@ export type UserUpdateWithoutCreatedHolidaysInput = {
   callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedHolidaysInput = {
@@ -5353,6 +5715,9 @@ export type UserUncheckedUpdateWithoutCreatedHolidaysInput = {
   callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutGroupDailySummariesInput = {
@@ -5390,6 +5755,9 @@ export type UserCreateWithoutGroupDailySummariesInput = {
   callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutGroupDailySummariesInput = {
@@ -5428,6 +5796,9 @@ export type UserUncheckedCreateWithoutGroupDailySummariesInput = {
   callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutGroupDailySummariesInput = {
@@ -5481,6 +5852,9 @@ export type UserUpdateWithoutGroupDailySummariesInput = {
   callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGroupDailySummariesInput = {
@@ -5519,6 +5893,543 @@ export type UserUncheckedUpdateWithoutGroupDailySummariesInput = {
   callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutVoiceSubmissionsInput = {
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  designation?: Prisma.DesignationCreateNestedOneWithoutUsersInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutVoiceSubmissionsInput = {
+  id?: number
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  roleId: number
+  designationId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentUncheckedCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintUncheckedCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionUncheckedCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutVoiceSubmissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedCreateWithoutVoiceSubmissionsInput>
+}
+
+export type UserCreateWithoutAssignedVoiceCasesInput = {
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  designation?: Prisma.DesignationCreateNestedOneWithoutUsersInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  voiceMessages?: Prisma.VoiceMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutAssignedVoiceCasesInput = {
+  id?: number
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  roleId: number
+  designationId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentUncheckedCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintUncheckedCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionUncheckedCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutAssignedVoiceCasesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedCreateWithoutAssignedVoiceCasesInput>
+}
+
+export type UserUpsertWithoutVoiceSubmissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedUpdateWithoutVoiceSubmissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedCreateWithoutVoiceSubmissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVoiceSubmissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVoiceSubmissionsInput, Prisma.UserUncheckedUpdateWithoutVoiceSubmissionsInput>
+}
+
+export type UserUpdateWithoutVoiceSubmissionsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  designation?: Prisma.DesignationUpdateOneWithoutUsersNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVoiceSubmissionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  designationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUncheckedUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUncheckedUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUpsertWithoutAssignedVoiceCasesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedUpdateWithoutAssignedVoiceCasesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedCreateWithoutAssignedVoiceCasesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedVoiceCasesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedVoiceCasesInput, Prisma.UserUncheckedUpdateWithoutAssignedVoiceCasesInput>
+}
+
+export type UserUpdateWithoutAssignedVoiceCasesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  designation?: Prisma.DesignationUpdateOneWithoutUsersNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedVoiceCasesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  designationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUncheckedUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUncheckedUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutVoiceMessagesInput = {
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  designation?: Prisma.DesignationCreateNestedOneWithoutUsersInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutVoiceMessagesInput = {
+  id?: number
+  name: string
+  email: string
+  passwordHash: string
+  phoneNumber?: string | null
+  avatarUrl?: string | null
+  status?: $Enums.UserStatus
+  roleId: number
+  designationId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutAssigneeInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedCreateNestedManyWithoutUserInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutReporterInput
+  createdWorkItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  deletedComments?: Prisma.CommentUncheckedCreateNestedManyWithoutDeletedByInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedCreateNestedManyWithoutUserInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  createdSprints?: Prisma.SprintUncheckedCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedCreateNestedManyWithoutUserInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  organizedMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutOrganizerInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
+  createdConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  hostedCalls?: Prisma.CallSessionUncheckedCreateNestedManyWithoutHostInput
+  callParticipants?: Prisma.CallParticipantUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedCreateNestedManyWithoutCreatedByInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedCreateNestedManyWithoutUserInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutVoiceMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoiceMessagesInput, Prisma.UserUncheckedCreateWithoutVoiceMessagesInput>
+}
+
+export type UserUpsertWithoutVoiceMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVoiceMessagesInput, Prisma.UserUncheckedUpdateWithoutVoiceMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoiceMessagesInput, Prisma.UserUncheckedCreateWithoutVoiceMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVoiceMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVoiceMessagesInput, Prisma.UserUncheckedUpdateWithoutVoiceMessagesInput>
+}
+
+export type UserUpdateWithoutVoiceMessagesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  designation?: Prisma.DesignationUpdateOneWithoutUsersNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVoiceMessagesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  designationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  assignedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutAssigneeNestedInput
+  assignedWorkItemLinks?: Prisma.WorkItemAssigneeUncheckedUpdateManyWithoutUserNestedInput
+  reportedWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutReporterNestedInput
+  createdWorkItems?: Prisma.WorkItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  deletedComments?: Prisma.CommentUncheckedUpdateManyWithoutDeletedByNestedInput
+  workItemActivities?: Prisma.WorkItemActivityUncheckedUpdateManyWithoutUserNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdSprints?: Prisma.SprintUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  leaveBalances?: Prisma.LeaveBalanceUncheckedUpdateManyWithoutUserNestedInput
+  requestedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  approvedLeaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  organizedMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutOrganizerNestedInput
+  meetingParticipants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
+  createdConversations?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationMemberships?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  hostedCalls?: Prisma.CallSessionUncheckedUpdateManyWithoutHostNestedInput
+  callParticipants?: Prisma.CallParticipantUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -5569,6 +6480,9 @@ export type UserUpdateWithoutRoleInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -5607,6 +6521,9 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -5670,6 +6587,9 @@ export type UserUpdateWithoutDesignationInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDesignationInput = {
@@ -5708,6 +6628,9 @@ export type UserUncheckedUpdateWithoutDesignationInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   createdHolidays?: Prisma.CompanyHolidayUncheckedUpdateManyWithoutCreatedByNestedInput
   groupDailySummaries?: Prisma.GroupDailySummaryUncheckedUpdateManyWithoutUserNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+  assignedVoiceCases?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutAssignedToNestedInput
+  voiceMessages?: Prisma.VoiceMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutDesignationInput = {
@@ -5753,6 +6676,9 @@ export type UserCountOutputType = {
   notifications: number
   createdHolidays: number
   groupDailySummaries: number
+  voiceSubmissions: number
+  assignedVoiceCases: number
+  voiceMessages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5780,6 +6706,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   createdHolidays?: boolean | UserCountOutputTypeCountCreatedHolidaysArgs
   groupDailySummaries?: boolean | UserCountOutputTypeCountGroupDailySummariesArgs
+  voiceSubmissions?: boolean | UserCountOutputTypeCountVoiceSubmissionsArgs
+  assignedVoiceCases?: boolean | UserCountOutputTypeCountAssignedVoiceCasesArgs
+  voiceMessages?: boolean | UserCountOutputTypeCountVoiceMessagesArgs
 }
 
 /**
@@ -5960,6 +6889,27 @@ export type UserCountOutputTypeCountGroupDailySummariesArgs<ExtArgs extends runt
   where?: Prisma.GroupDailySummaryWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVoiceSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoiceSubmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedVoiceCasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoiceSubmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVoiceMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoiceMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6000,6 +6950,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   createdHolidays?: boolean | Prisma.User$createdHolidaysArgs<ExtArgs>
   groupDailySummaries?: boolean | Prisma.User$groupDailySummariesArgs<ExtArgs>
+  voiceSubmissions?: boolean | Prisma.User$voiceSubmissionsArgs<ExtArgs>
+  assignedVoiceCases?: boolean | Prisma.User$assignedVoiceCasesArgs<ExtArgs>
+  voiceMessages?: boolean | Prisma.User$voiceMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -6048,6 +7001,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   createdHolidays?: boolean | Prisma.User$createdHolidaysArgs<ExtArgs>
   groupDailySummaries?: boolean | Prisma.User$groupDailySummariesArgs<ExtArgs>
+  voiceSubmissions?: boolean | Prisma.User$voiceSubmissionsArgs<ExtArgs>
+  assignedVoiceCases?: boolean | Prisma.User$assignedVoiceCasesArgs<ExtArgs>
+  voiceMessages?: boolean | Prisma.User$voiceMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -6081,6 +7037,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     createdHolidays: Prisma.$CompanyHolidayPayload<ExtArgs>[]
     groupDailySummaries: Prisma.$GroupDailySummaryPayload<ExtArgs>[]
+    voiceSubmissions: Prisma.$VoiceSubmissionPayload<ExtArgs>[]
+    assignedVoiceCases: Prisma.$VoiceSubmissionPayload<ExtArgs>[]
+    voiceMessages: Prisma.$VoiceMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -6461,6 +7420,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdHolidays<T extends Prisma.User$createdHolidaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdHolidaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyHolidayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groupDailySummaries<T extends Prisma.User$groupDailySummariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupDailySummariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupDailySummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  voiceSubmissions<T extends Prisma.User$voiceSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$voiceSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoiceSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedVoiceCases<T extends Prisma.User$assignedVoiceCasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedVoiceCasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoiceSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  voiceMessages<T extends Prisma.User$voiceMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$voiceMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoiceMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7460,6 +8422,78 @@ export type User$groupDailySummariesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.GroupDailySummaryScalarFieldEnum | Prisma.GroupDailySummaryScalarFieldEnum[]
+}
+
+/**
+ * User.voiceSubmissions
+ */
+export type User$voiceSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VoiceSubmission
+   */
+  select?: Prisma.VoiceSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VoiceSubmission
+   */
+  omit?: Prisma.VoiceSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoiceSubmissionInclude<ExtArgs> | null
+  where?: Prisma.VoiceSubmissionWhereInput
+  orderBy?: Prisma.VoiceSubmissionOrderByWithRelationInput | Prisma.VoiceSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.VoiceSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoiceSubmissionScalarFieldEnum | Prisma.VoiceSubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.assignedVoiceCases
+ */
+export type User$assignedVoiceCasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VoiceSubmission
+   */
+  select?: Prisma.VoiceSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VoiceSubmission
+   */
+  omit?: Prisma.VoiceSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoiceSubmissionInclude<ExtArgs> | null
+  where?: Prisma.VoiceSubmissionWhereInput
+  orderBy?: Prisma.VoiceSubmissionOrderByWithRelationInput | Prisma.VoiceSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.VoiceSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoiceSubmissionScalarFieldEnum | Prisma.VoiceSubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.voiceMessages
+ */
+export type User$voiceMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VoiceMessage
+   */
+  select?: Prisma.VoiceMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VoiceMessage
+   */
+  omit?: Prisma.VoiceMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoiceMessageInclude<ExtArgs> | null
+  where?: Prisma.VoiceMessageWhereInput
+  orderBy?: Prisma.VoiceMessageOrderByWithRelationInput | Prisma.VoiceMessageOrderByWithRelationInput[]
+  cursor?: Prisma.VoiceMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoiceMessageScalarFieldEnum | Prisma.VoiceMessageScalarFieldEnum[]
 }
 
 /**

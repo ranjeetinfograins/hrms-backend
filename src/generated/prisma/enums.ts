@@ -155,3 +155,35 @@ export const CallStatus = {
 } as const
 
 export type CallStatus = (typeof CallStatus)[keyof typeof CallStatus]
+
+
+export const VoiceSubmissionType = {
+  FEEDBACK: 'FEEDBACK',
+  SUGGESTION: 'SUGGESTION',
+  COMPLAINT: 'COMPLAINT',
+  GRIEVANCE: 'GRIEVANCE',
+  APPRECIATION: 'APPRECIATION'
+} as const
+
+export type VoiceSubmissionType = (typeof VoiceSubmissionType)[keyof typeof VoiceSubmissionType]
+
+
+export const VoiceSubmissionStatus = {
+  NEW: 'NEW',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type VoiceSubmissionStatus = (typeof VoiceSubmissionStatus)[keyof typeof VoiceSubmissionStatus]
+
+
+export const VoicePriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type VoicePriority = (typeof VoicePriority)[keyof typeof VoicePriority]

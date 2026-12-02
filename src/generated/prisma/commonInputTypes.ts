@@ -484,6 +484,57 @@ export type EnumCallStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCallStatusFilter<$PrismaModel>
 }
 
+export type EnumVoiceSubmissionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionType | Prisma.EnumVoiceSubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionType[]
+  notIn?: $Enums.VoiceSubmissionType[]
+  not?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel> | $Enums.VoiceSubmissionType
+}
+
+export type EnumVoiceSubmissionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionStatus | Prisma.EnumVoiceSubmissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionStatus[]
+  notIn?: $Enums.VoiceSubmissionStatus[]
+  not?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel> | $Enums.VoiceSubmissionStatus
+}
+
+export type EnumVoicePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoicePriority | Prisma.EnumVoicePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.VoicePriority[]
+  notIn?: $Enums.VoicePriority[]
+  not?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel> | $Enums.VoicePriority
+}
+
+export type EnumVoiceSubmissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionType | Prisma.EnumVoiceSubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionType[]
+  notIn?: $Enums.VoiceSubmissionType[]
+  not?: Prisma.NestedEnumVoiceSubmissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.VoiceSubmissionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel>
+}
+
+export type EnumVoiceSubmissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionStatus | Prisma.EnumVoiceSubmissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionStatus[]
+  notIn?: $Enums.VoiceSubmissionStatus[]
+  not?: Prisma.NestedEnumVoiceSubmissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.VoiceSubmissionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel>
+}
+
+export type EnumVoicePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoicePriority | Prisma.EnumVoicePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.VoicePriority[]
+  notIn?: $Enums.VoicePriority[]
+  not?: Prisma.NestedEnumVoicePriorityWithAggregatesFilter<$PrismaModel> | $Enums.VoicePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[]
@@ -958,6 +1009,57 @@ export type NestedEnumCallStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCallStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCallStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumVoiceSubmissionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionType | Prisma.EnumVoiceSubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionType[]
+  notIn?: $Enums.VoiceSubmissionType[]
+  not?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel> | $Enums.VoiceSubmissionType
+}
+
+export type NestedEnumVoiceSubmissionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionStatus | Prisma.EnumVoiceSubmissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionStatus[]
+  notIn?: $Enums.VoiceSubmissionStatus[]
+  not?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel> | $Enums.VoiceSubmissionStatus
+}
+
+export type NestedEnumVoicePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoicePriority | Prisma.EnumVoicePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.VoicePriority[]
+  notIn?: $Enums.VoicePriority[]
+  not?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel> | $Enums.VoicePriority
+}
+
+export type NestedEnumVoiceSubmissionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionType | Prisma.EnumVoiceSubmissionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionType[]
+  notIn?: $Enums.VoiceSubmissionType[]
+  not?: Prisma.NestedEnumVoiceSubmissionTypeWithAggregatesFilter<$PrismaModel> | $Enums.VoiceSubmissionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoiceSubmissionTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumVoiceSubmissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoiceSubmissionStatus | Prisma.EnumVoiceSubmissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.VoiceSubmissionStatus[]
+  notIn?: $Enums.VoiceSubmissionStatus[]
+  not?: Prisma.NestedEnumVoiceSubmissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.VoiceSubmissionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoiceSubmissionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumVoicePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VoicePriority | Prisma.EnumVoicePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.VoicePriority[]
+  notIn?: $Enums.VoicePriority[]
+  not?: Prisma.NestedEnumVoicePriorityWithAggregatesFilter<$PrismaModel> | $Enums.VoicePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVoicePriorityFilter<$PrismaModel>
 }
 
 

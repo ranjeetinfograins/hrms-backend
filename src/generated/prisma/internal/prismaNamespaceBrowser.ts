@@ -79,7 +79,10 @@ export const ModelName = {
   CallParticipant: 'CallParticipant',
   Notification: 'Notification',
   CompanyHoliday: 'CompanyHoliday',
-  GroupDailySummary: 'GroupDailySummary'
+  GroupDailySummary: 'GroupDailySummary',
+  VoiceCategory: 'VoiceCategory',
+  VoiceSubmission: 'VoiceSubmission',
+  VoiceMessage: 'VoiceMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -511,6 +514,58 @@ export const GroupDailySummaryScalarFieldEnum = {
 export type GroupDailySummaryScalarFieldEnum = (typeof GroupDailySummaryScalarFieldEnum)[keyof typeof GroupDailySummaryScalarFieldEnum]
 
 
+export const VoiceCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isConfidential: 'isConfidential',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceCategoryScalarFieldEnum = (typeof VoiceCategoryScalarFieldEnum)[keyof typeof VoiceCategoryScalarFieldEnum]
+
+
+export const VoiceSubmissionScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  employeeId: 'employeeId',
+  categoryId: 'categoryId',
+  departmentId: 'departmentId',
+  type: 'type',
+  subject: 'subject',
+  description: 'description',
+  isAnonymous: 'isAnonymous',
+  isConfidential: 'isConfidential',
+  status: 'status',
+  priority: 'priority',
+  assignedToId: 'assignedToId',
+  actionTaken: 'actionTaken',
+  resolutionReason: 'resolutionReason',
+  resolvedAt: 'resolvedAt',
+  deletedByEmployeeAt: 'deletedByEmployeeAt',
+  deletedByAssigneeAt: 'deletedByAssigneeAt',
+  deletedByAdminAt: 'deletedByAdminAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceSubmissionScalarFieldEnum = (typeof VoiceSubmissionScalarFieldEnum)[keyof typeof VoiceSubmissionScalarFieldEnum]
+
+
+export const VoiceMessageScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  senderId: 'senderId',
+  message: 'message',
+  isInternal: 'isInternal',
+  createdAt: 'createdAt'
+} as const
+
+export type VoiceMessageScalarFieldEnum = (typeof VoiceMessageScalarFieldEnum)[keyof typeof VoiceMessageScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -735,4 +790,30 @@ export const GroupDailySummaryOrderByRelevanceFieldEnum = {
 } as const
 
 export type GroupDailySummaryOrderByRelevanceFieldEnum = (typeof GroupDailySummaryOrderByRelevanceFieldEnum)[keyof typeof GroupDailySummaryOrderByRelevanceFieldEnum]
+
+
+export const VoiceCategoryOrderByRelevanceFieldEnum = {
+  name: 'name',
+  description: 'description'
+} as const
+
+export type VoiceCategoryOrderByRelevanceFieldEnum = (typeof VoiceCategoryOrderByRelevanceFieldEnum)[keyof typeof VoiceCategoryOrderByRelevanceFieldEnum]
+
+
+export const VoiceSubmissionOrderByRelevanceFieldEnum = {
+  referenceId: 'referenceId',
+  subject: 'subject',
+  description: 'description',
+  actionTaken: 'actionTaken',
+  resolutionReason: 'resolutionReason'
+} as const
+
+export type VoiceSubmissionOrderByRelevanceFieldEnum = (typeof VoiceSubmissionOrderByRelevanceFieldEnum)[keyof typeof VoiceSubmissionOrderByRelevanceFieldEnum]
+
+
+export const VoiceMessageOrderByRelevanceFieldEnum = {
+  message: 'message'
+} as const
+
+export type VoiceMessageOrderByRelevanceFieldEnum = (typeof VoiceMessageOrderByRelevanceFieldEnum)[keyof typeof VoiceMessageOrderByRelevanceFieldEnum]
 

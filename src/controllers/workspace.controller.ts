@@ -974,7 +974,12 @@ export async function getProject(req: Request, res: Response) {
       status: "ACTIVE",
       projectMembers: { none: { projectId: project.id } },
     },
-    select: { id: true, name: true, email: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      designation: { select: { name: true } },
+    },
     orderBy: { name: "asc" },
   });
 
@@ -998,7 +1003,10 @@ export async function createProject(req: Request, res: Response) {
       description: description?.trim() || null,
       startDate: startDate ? new Date(startDate) : null,
       endDate: endDate ? new Date(endDate) : null,
-      createdById: user.id
+      createdById: user.id,
+      members: {
+        create: [{ userId: user.id }],
+      },
     }
   });
 

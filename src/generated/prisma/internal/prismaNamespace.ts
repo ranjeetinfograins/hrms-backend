@@ -425,7 +425,10 @@ export const ModelName = {
   CallParticipant: 'CallParticipant',
   Notification: 'Notification',
   CompanyHoliday: 'CompanyHoliday',
-  GroupDailySummary: 'GroupDailySummary'
+  GroupDailySummary: 'GroupDailySummary',
+  VoiceCategory: 'VoiceCategory',
+  VoiceSubmission: 'VoiceSubmission',
+  VoiceMessage: 'VoiceMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -441,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "role" | "permission" | "rolePermission" | "designation" | "department" | "user" | "employeeProfile" | "attendance" | "leaveType" | "leaveBalance" | "leaveRequest" | "meeting" | "meetingParticipant" | "hRSetting" | "project" | "projectMember" | "sprint" | "workItem" | "workItemAssignee" | "workItemActivity" | "comment" | "conversation" | "conversationParticipant" | "message" | "callSession" | "callParticipant" | "notification" | "companyHoliday" | "groupDailySummary"
+    modelProps: "role" | "permission" | "rolePermission" | "designation" | "department" | "user" | "employeeProfile" | "attendance" | "leaveType" | "leaveBalance" | "leaveRequest" | "meeting" | "meetingParticipant" | "hRSetting" | "project" | "projectMember" | "sprint" | "workItem" | "workItemAssignee" | "workItemActivity" | "comment" | "conversation" | "conversationParticipant" | "message" | "callSession" | "callParticipant" | "notification" | "companyHoliday" | "groupDailySummary" | "voiceCategory" | "voiceSubmission" | "voiceMessage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2359,6 +2362,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VoiceCategory: {
+      payload: Prisma.$VoiceCategoryPayload<ExtArgs>
+      fields: Prisma.VoiceCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VoiceCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VoiceCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.VoiceCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VoiceCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.VoiceCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.VoiceCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.VoiceCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.VoiceCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        update: {
+          args: Prisma.VoiceCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.VoiceCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VoiceCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.VoiceCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.VoiceCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVoiceCategory>
+        }
+        groupBy: {
+          args: Prisma.VoiceCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VoiceCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    VoiceSubmission: {
+      payload: Prisma.$VoiceSubmissionPayload<ExtArgs>
+      fields: Prisma.VoiceSubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VoiceSubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VoiceSubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.VoiceSubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VoiceSubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.VoiceSubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.VoiceSubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.VoiceSubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.VoiceSubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        update: {
+          args: Prisma.VoiceSubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.VoiceSubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VoiceSubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.VoiceSubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceSubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.VoiceSubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVoiceSubmission>
+        }
+        groupBy: {
+          args: Prisma.VoiceSubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceSubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VoiceSubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceSubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    VoiceMessage: {
+      payload: Prisma.$VoiceMessagePayload<ExtArgs>
+      fields: Prisma.VoiceMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VoiceMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VoiceMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.VoiceMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VoiceMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        findMany: {
+          args: Prisma.VoiceMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>[]
+        }
+        create: {
+          args: Prisma.VoiceMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        createMany: {
+          args: Prisma.VoiceMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.VoiceMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        update: {
+          args: Prisma.VoiceMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.VoiceMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VoiceMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.VoiceMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.VoiceMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVoiceMessage>
+        }
+        groupBy: {
+          args: Prisma.VoiceMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VoiceMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceMessageCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2811,6 +3012,58 @@ export const GroupDailySummaryScalarFieldEnum = {
 export type GroupDailySummaryScalarFieldEnum = (typeof GroupDailySummaryScalarFieldEnum)[keyof typeof GroupDailySummaryScalarFieldEnum]
 
 
+export const VoiceCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isConfidential: 'isConfidential',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceCategoryScalarFieldEnum = (typeof VoiceCategoryScalarFieldEnum)[keyof typeof VoiceCategoryScalarFieldEnum]
+
+
+export const VoiceSubmissionScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  employeeId: 'employeeId',
+  categoryId: 'categoryId',
+  departmentId: 'departmentId',
+  type: 'type',
+  subject: 'subject',
+  description: 'description',
+  isAnonymous: 'isAnonymous',
+  isConfidential: 'isConfidential',
+  status: 'status',
+  priority: 'priority',
+  assignedToId: 'assignedToId',
+  actionTaken: 'actionTaken',
+  resolutionReason: 'resolutionReason',
+  resolvedAt: 'resolvedAt',
+  deletedByEmployeeAt: 'deletedByEmployeeAt',
+  deletedByAssigneeAt: 'deletedByAssigneeAt',
+  deletedByAdminAt: 'deletedByAdminAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceSubmissionScalarFieldEnum = (typeof VoiceSubmissionScalarFieldEnum)[keyof typeof VoiceSubmissionScalarFieldEnum]
+
+
+export const VoiceMessageScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  senderId: 'senderId',
+  message: 'message',
+  isInternal: 'isInternal',
+  createdAt: 'createdAt'
+} as const
+
+export type VoiceMessageScalarFieldEnum = (typeof VoiceMessageScalarFieldEnum)[keyof typeof VoiceMessageScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3037,6 +3290,32 @@ export const GroupDailySummaryOrderByRelevanceFieldEnum = {
 export type GroupDailySummaryOrderByRelevanceFieldEnum = (typeof GroupDailySummaryOrderByRelevanceFieldEnum)[keyof typeof GroupDailySummaryOrderByRelevanceFieldEnum]
 
 
+export const VoiceCategoryOrderByRelevanceFieldEnum = {
+  name: 'name',
+  description: 'description'
+} as const
+
+export type VoiceCategoryOrderByRelevanceFieldEnum = (typeof VoiceCategoryOrderByRelevanceFieldEnum)[keyof typeof VoiceCategoryOrderByRelevanceFieldEnum]
+
+
+export const VoiceSubmissionOrderByRelevanceFieldEnum = {
+  referenceId: 'referenceId',
+  subject: 'subject',
+  description: 'description',
+  actionTaken: 'actionTaken',
+  resolutionReason: 'resolutionReason'
+} as const
+
+export type VoiceSubmissionOrderByRelevanceFieldEnum = (typeof VoiceSubmissionOrderByRelevanceFieldEnum)[keyof typeof VoiceSubmissionOrderByRelevanceFieldEnum]
+
+
+export const VoiceMessageOrderByRelevanceFieldEnum = {
+  message: 'message'
+} as const
+
+export type VoiceMessageOrderByRelevanceFieldEnum = (typeof VoiceMessageOrderByRelevanceFieldEnum)[keyof typeof VoiceMessageOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -3180,6 +3459,27 @@ export type EnumCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'CallStatus'
  */
 export type EnumCallStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CallStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'VoiceSubmissionType'
+ */
+export type EnumVoiceSubmissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VoiceSubmissionType'>
+    
+
+
+/**
+ * Reference to a field of type 'VoiceSubmissionStatus'
+ */
+export type EnumVoiceSubmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VoiceSubmissionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'VoicePriority'
+ */
+export type EnumVoicePriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VoicePriority'>
     
 
 /**
@@ -3362,6 +3662,9 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   companyHoliday?: Prisma.CompanyHolidayOmit
   groupDailySummary?: Prisma.GroupDailySummaryOmit
+  voiceCategory?: Prisma.VoiceCategoryOmit
+  voiceSubmission?: Prisma.VoiceSubmissionOmit
+  voiceMessage?: Prisma.VoiceMessageOmit
 }
 
 /* Types for Logging */

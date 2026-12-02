@@ -233,6 +233,7 @@ export type DepartmentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   employeeProfiles?: Prisma.EmployeeProfileListRelationFilter
+  voiceSubmissions?: Prisma.VoiceSubmissionListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
@@ -244,6 +245,7 @@ export type DepartmentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   employeeProfiles?: Prisma.EmployeeProfileOrderByRelationAggregateInput
+  voiceSubmissions?: Prisma.VoiceSubmissionOrderByRelationAggregateInput
   _relevance?: Prisma.DepartmentOrderByRelevanceInput
 }
 
@@ -259,6 +261,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   employeeProfiles?: Prisma.EmployeeProfileListRelationFilter
+  voiceSubmissions?: Prisma.VoiceSubmissionListRelationFilter
 }, "id" | "name" | "code">
 
 export type DepartmentOrderByWithAggregationInput = {
@@ -297,6 +300,7 @@ export type DepartmentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   employeeProfiles?: Prisma.EmployeeProfileCreateNestedManyWithoutDepartmentInput
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
@@ -308,6 +312,7 @@ export type DepartmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   employeeProfiles?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
@@ -318,6 +323,7 @@ export type DepartmentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeProfiles?: Prisma.EmployeeProfileUpdateManyWithoutDepartmentNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
@@ -329,6 +335,7 @@ export type DepartmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeProfiles?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
@@ -425,6 +432,22 @@ export type DepartmentUpdateOneWithoutEmployeeProfilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutEmployeeProfilesInput, Prisma.DepartmentUpdateWithoutEmployeeProfilesInput>, Prisma.DepartmentUncheckedUpdateWithoutEmployeeProfilesInput>
 }
 
+export type DepartmentCreateNestedOneWithoutVoiceSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutVoiceSubmissionsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutVoiceSubmissionsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutVoiceSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutVoiceSubmissionsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutVoiceSubmissionsInput
+  upsert?: Prisma.DepartmentUpsertWithoutVoiceSubmissionsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutVoiceSubmissionsInput, Prisma.DepartmentUpdateWithoutVoiceSubmissionsInput>, Prisma.DepartmentUncheckedUpdateWithoutVoiceSubmissionsInput>
+}
+
 export type DepartmentCreateWithoutEmployeeProfilesInput = {
   name: string
   code: string
@@ -432,6 +455,7 @@ export type DepartmentCreateWithoutEmployeeProfilesInput = {
   status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  voiceSubmissions?: Prisma.VoiceSubmissionCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutEmployeeProfilesInput = {
@@ -442,6 +466,7 @@ export type DepartmentUncheckedCreateWithoutEmployeeProfilesInput = {
   status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutEmployeeProfilesInput = {
@@ -467,6 +492,7 @@ export type DepartmentUpdateWithoutEmployeeProfilesInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voiceSubmissions?: Prisma.VoiceSubmissionUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutEmployeeProfilesInput = {
@@ -477,6 +503,65 @@ export type DepartmentUncheckedUpdateWithoutEmployeeProfilesInput = {
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voiceSubmissions?: Prisma.VoiceSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutVoiceSubmissionsInput = {
+  name: string
+  code: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfiles?: Prisma.EmployeeProfileCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutVoiceSubmissionsInput = {
+  id?: number
+  name: string
+  code: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfiles?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutVoiceSubmissionsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutVoiceSubmissionsInput>
+}
+
+export type DepartmentUpsertWithoutVoiceSubmissionsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedUpdateWithoutVoiceSubmissionsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutVoiceSubmissionsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutVoiceSubmissionsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutVoiceSubmissionsInput, Prisma.DepartmentUncheckedUpdateWithoutVoiceSubmissionsInput>
+}
+
+export type DepartmentUpdateWithoutVoiceSubmissionsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfiles?: Prisma.EmployeeProfileUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutVoiceSubmissionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfiles?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 
@@ -486,10 +571,12 @@ export type DepartmentUncheckedUpdateWithoutEmployeeProfilesInput = {
 
 export type DepartmentCountOutputType = {
   employeeProfiles: number
+  voiceSubmissions: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employeeProfiles?: boolean | DepartmentCountOutputTypeCountEmployeeProfilesArgs
+  voiceSubmissions?: boolean | DepartmentCountOutputTypeCountVoiceSubmissionsArgs
 }
 
 /**
@@ -509,6 +596,13 @@ export type DepartmentCountOutputTypeCountEmployeeProfilesArgs<ExtArgs extends r
   where?: Prisma.EmployeeProfileWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountVoiceSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoiceSubmissionWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -519,6 +613,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   employeeProfiles?: boolean | Prisma.Department$employeeProfilesArgs<ExtArgs>
+  voiceSubmissions?: boolean | Prisma.Department$voiceSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -537,6 +632,7 @@ export type DepartmentSelectScalar = {
 export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employeeProfiles?: boolean | Prisma.Department$employeeProfilesArgs<ExtArgs>
+  voiceSubmissions?: boolean | Prisma.Department$voiceSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -544,6 +640,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "Department"
   objects: {
     employeeProfiles: Prisma.$EmployeeProfilePayload<ExtArgs>[]
+    voiceSubmissions: Prisma.$VoiceSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -894,6 +991,7 @@ readonly fields: DepartmentFieldRefs;
 export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   employeeProfiles<T extends Prisma.Department$employeeProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$employeeProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  voiceSubmissions<T extends Prisma.Department$voiceSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$voiceSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoiceSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1299,6 +1397,30 @@ export type Department$employeeProfilesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.EmployeeProfileScalarFieldEnum | Prisma.EmployeeProfileScalarFieldEnum[]
+}
+
+/**
+ * Department.voiceSubmissions
+ */
+export type Department$voiceSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VoiceSubmission
+   */
+  select?: Prisma.VoiceSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VoiceSubmission
+   */
+  omit?: Prisma.VoiceSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoiceSubmissionInclude<ExtArgs> | null
+  where?: Prisma.VoiceSubmissionWhereInput
+  orderBy?: Prisma.VoiceSubmissionOrderByWithRelationInput | Prisma.VoiceSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.VoiceSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoiceSubmissionScalarFieldEnum | Prisma.VoiceSubmissionScalarFieldEnum[]
 }
 
 /**

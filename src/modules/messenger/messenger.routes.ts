@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   getConversations,
+  getOrCreateSelfNotesConversation,
   createDirectConversation,
   createGroupConversation,
   getMessages,
@@ -23,6 +24,7 @@ import {
 const router = Router();
 
 router.get("/conversations", getConversations);
+router.get("/conversations/notes", getOrCreateSelfNotesConversation);
 router.post("/conversations/direct", createDirectConversation);
 router.post("/conversations/group", createGroupConversation);
 router.put("/conversations/group/:id", updateGroupConversation);
